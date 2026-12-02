@@ -40,21 +40,13 @@ export default function SlideshowTile({
     <>
       <Tile
         key={id}
-        footer={
+        buttonAction={
           gridType === "darkSlide" || gridType === "slideshows"
             ? {
-                buttonComponent: (
-                  <button
-                    type="button"
-                    className={`c-buttonish c-buttonish--inert`}
-                    onClick={handleOpen}
-                    aria-controls={slideshowId}
-                  >
-                    {t(`gallery.start-slideshow`)}
-                  </button>
-                ),
+                onClick: handleOpen,
+                controlsId: slideshowId,
               }
-            : null
+            : undefined
         }
         image={image?.[0]}
         isFeature={true}
@@ -67,6 +59,7 @@ export default function SlideshowTile({
         title={title}
         titleTag={"h2"}
         type={gridType}
+        footer={{ button: t(`gallery.start-slideshow`) }}
       />
       <SlideshowDialog id={slideshowId} ref={dialogRef} slideshow={slideshow} />
     </>
