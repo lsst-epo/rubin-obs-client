@@ -11,6 +11,7 @@ import * as Styled from "./styles";
 
 const Tile = ({
   className,
+  buttonAction,
   footer,
   image,
   isFeature = false,
@@ -43,6 +44,14 @@ const Tile = ({
   const isVideo = pretitle === "Video";
   const TitleTag = titleTag;
 
+  const buttonActionProps = buttonAction?.onClick
+    ? {
+        onClick: buttonAction.onClick,
+        "aria-controls": buttonAction.controlsId,
+        type: "button",
+      }
+    : null;
+
   return (
     <Styled.ListItem>
       <Styled.MixedLink
@@ -70,27 +79,30 @@ const Tile = ({
           </div>
         )}
         {pretitle && <div className="pretitle">{pretitle}</div>}
-        {title && type === "search" && (
+        {title && type === "search" ? (
           <MixedLink {...link} className="title-link">
             <TitleTag id={uid} className="title">
               {title}
             </TitleTag>
           </MixedLink>
-        )}
-        {title && type !== "search" && (
+        ) : title && buttonAction?.onClick ? (
+          <Styled.ButtonAction {...buttonActionProps}>
+            <TitleTag id={uid} className="title">
+              {title} button
+            </TitleTag>
+          </Styled.ButtonAction>
+        ) : title ? (
           <TitleTag id={uid} className="title">
             {title}
           </TitleTag>
-        )}
+        ) : null}
         {subtitle && <div className="subtitle">{subtitle}</div>}
         {text && (
           <div className="text" dangerouslySetInnerHTML={{ __html: text }} />
         )}
         {footer && (
           <div className="footer">
-            {footer.buttonComponent ? (
-              <>{footer.buttonComponent}</>
-            ) : footer.button ? (
+            {footer.button ? (
               <div className={`c-buttonish c-buttonish--inert`}>
                 {footer.button}
               </div>
@@ -106,6 +118,10 @@ const Tile = ({
 
 Tile.propTypes = {
   className: PropTypes.string,
+  buttonAction: {
+    onClick: PropTypes.func,
+    controlsId: PropTypes.string,
+  },
   footer: PropTypes.object,
   image: PropTypes.object,
   isFeature: PropTypes.bool,

@@ -138,7 +138,8 @@ export const MixedLink = styled(BaseMixedLink)`
     )}
   }
 
-  &[href] {
+  &[href],
+  &:has(button) {
     &:hover,
     &.focus-visible {
       outline: 3px solid var(--turquoise85);
@@ -939,5 +940,16 @@ export const SharePopup = styled(SharePopupComponent)`
 
   @media (max-width: ${BREAK_TABLET}) {
     display: none;
+  }
+`;
+
+export const ButtonAction = styled.button`
+  text-align: left;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    display: block;
+    content: "";
   }
 `;
