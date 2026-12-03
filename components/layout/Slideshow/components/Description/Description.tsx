@@ -41,32 +41,24 @@ export default function Description({
           {t("pagination.current-slide", { current: index + 1 })}
         </h3>
       )}
+      {teaser && <Styled.Teaser dangerouslySetInnerHTML={{ __html: teaser }} />}
       {description && (
         <>
-          {teaser && (
-            <Styled.Teaser dangerouslySetInnerHTML={{ __html: teaser }} />
-          )}
-          {description && (
-            <>
-              <Styled.Body
-                $hidden={!isOpen && !!teaser}
-                dangerouslySetInnerHTML={{ __html: description }}
-              />
-              {teaser && (
-                <Styled.ReadmoreWrapper>
-                  <Styled.ReadmoreButton
-                    type="button"
-                    aria-pressed={isOpen}
-                    onClick={() => setIsOpen((open) => !open)}
-                  >
-                    <span>{t("read-more")}</span>
-                    <Styled.ReadmoreSvg icon="ChevronThin" />
-                  </Styled.ReadmoreButton>
-                  {imageUrl && <DownloadLink imageUrl={imageUrl} />}
-                </Styled.ReadmoreWrapper>
-              )}
-            </>
-          )}
+          <Styled.Body
+            $hidden={!isOpen}
+            dangerouslySetInnerHTML={{ __html: description }}
+          />
+          <Styled.ReadmoreWrapper>
+            <Styled.ReadmoreButton
+              type="button"
+              aria-pressed={isOpen}
+              onClick={() => setIsOpen((open) => !open)}
+            >
+              <span>{t("read-more")}</span>
+              <Styled.ReadmoreSvg icon="ChevronThin" />
+            </Styled.ReadmoreButton>
+            {imageUrl && <DownloadLink imageUrl={imageUrl} />}
+          </Styled.ReadmoreWrapper>
         </>
       )}
     </Styled.Description>
