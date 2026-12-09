@@ -3,4 +3,9 @@
     color-scheme: dark;
     color: var(--color-font-invert);
   }
+
 }
+
+section:not(:first-of-type) > .container {
+  padding-block-start: 100px;
+} 
