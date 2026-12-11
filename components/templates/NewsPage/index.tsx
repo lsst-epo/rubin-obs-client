@@ -19,7 +19,11 @@ const sanitize = (dirty: string | undefined) => {
         ...defaults.allowedAttributes,
         iframe: ["src", "style", "width", "height", "allowfullscreen"],
       },
-      allowedIframeHostnames: [noirLabHostname, "www.youtube.com"],
+      allowedIframeHostnames: [
+        noirLabHostname,
+        "www.youtube.com",
+        "skyviewer.app",
+      ],
     };
 
     return sanitizeHtml(dirty, sanitizeOptions);
