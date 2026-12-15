@@ -88,7 +88,7 @@ const Tile = ({
         ) : title && buttonAction?.onClick ? (
           <Styled.ButtonAction {...buttonActionProps}>
             <TitleTag id={uid} className="title">
-              {title} button
+              {title}
             </TitleTag>
           </Styled.ButtonAction>
         ) : title ? (
